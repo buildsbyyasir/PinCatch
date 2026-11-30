@@ -1,0 +1,25 @@
+export const project = {
+  name: "PinCatch",
+  tagline: "Save and organize Pinterest media you own or are authorized to access.",
+  description: "An independent Pinterest media workflow using the official Pinterest API for Pins accessible to the authenticated account.",
+  entity: "Pin",
+  plural: "Pins",
+  statuses: ["submitted", "validated", "permission_required", "saved", "failed"],
+  defaultStatus: "submitted",
+  actions: [
+    { key: "validate", label: "Validate URL", status: "validated" },
+    { key: "request_permission", label: "Request permission", status: "permission_required" },
+    { key: "mark_saved", label: "Mark saved", status: "saved" },
+    { key: "mark_failed", label: "Mark failed", status: "failed" },
+  ],
+  fields: [
+    { key: "pinUrl", label: "Pinterest URL", type: "url" },
+    { key: "mediaType", label: "Media type", type: "text" },
+    { key: "ownerConfirmed", label: "Owner/permission confirmed", type: "text" },
+    { key: "collection", label: "Collection", type: "text" },
+    { key: "savedAt", label: "Saved date", type: "date" },
+    { key: "notes", label: "Notes", type: "text" },
+  ],
+  children: ["Saved Pins", "Media variants", "Collections", "Download history", "Permission records"],
+  delegate: "campaign",
+} as const;
